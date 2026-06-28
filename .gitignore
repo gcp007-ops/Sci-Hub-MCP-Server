@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# HTTP-host runtime logs (server-as-host pattern); keep the runner script tracked
+data/*.log
+data/http_stdout.log
+data/http_stderr.log
