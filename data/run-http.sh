@@ -10,9 +10,8 @@ REPO="/Users/gustavo/Developer/Sci-Hub-MCP-Server"
 
 # stateful stdio->StreamableHttp: 1 child MCP por sessao -> multi-maquina sem
 # crash "Already connected to a transport" quando varias maquinas conectam.
-# Resolve o npx sem hardcode. /opt/homebrew/bin/npx sumiu quando o brew ficou
-# unlinked (node 26.0.0 so no Cellar, 2026-08-05), derrubando os 4 wrappers
-# SuperGateway do server e, com eles, a frota inteira via Tailscale.
+# Binario resolvido em runtime, nunca por path absoluto: um caminho fixo de
+# package manager some num unlink/upgrade do brew. Ver Changelog 2026-08-07.
 NPX="$(command -v npx 2>/dev/null || true)"
 if [ -z "$NPX" ]; then
   for _c in "$HOME"/.nvm/versions/node/*/bin/npx /opt/homebrew/bin/npx \
